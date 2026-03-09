@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Eternal Game - A 3D Action RPG where you travel through void gateways, fight dark forces across dimensions, and bring peace to every universe. Never give up.">
+    <title>Eternal Game — Gateway to the Infinite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&family=Rajdhani:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ===================== LOGIN SCREEN ===================== -->
+    <div id="login-screen" class="screen active">
+        <canvas id="login-bg-canvas"></canvas>
+        <div class="login-container glass-panel">
+            <div class="login-logo">
+                <div class="logo-glow"></div>
+                <h1 class="logo-title">ETERNAL</h1>
+                <p class="logo-subtitle">Gateway to the Infinite</p>
+            </div>
+            <div id="login-form-area">
+                <div class="form-tabs">
+                    <button id="tab-login" class="tab-btn active"
+                        onclick="window.game.login.switchTab('login')">LOGIN</button>
+                    <button id="tab-register" class="tab-btn"
+                        onclick="window.game.login.switchTab('register')">REGISTER</button>
+                </div>
+                <form id="auth-form" onsubmit="return false;">
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Username" required autocomplete="off">
+                        <div class="input-glow"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                        <div class="input-glow"></div>
+                    </div>
+                    <div id="confirm-group" class="input-group hidden">
+                        <input type="password" id="confirm-password" placeholder="Confirm Password">
+                        <div class="input-glow"></div>
+                    </div>
+                    <button type="submit" id="auth-btn" class="btn-primary" onclick="window.game.login.handleAuth()">
+                        <span>ENTER THE VOID</span>
+                        <div class="btn-particles"></div>
+                    </button>
+                    <p id="auth-message" class="auth-msg"></p>
+                </form>
+            </div>
+            <p class="login-quote">"Aim for infinite. Never give up."</p>
+        </div>
+    </div>
+
+    <!-- ===================== GATEWAY PORTAL ===================== -->
+    <div id="gateway-screen" class="screen">
+        <canvas id="gateway-canvas"></canvas>
+        <div id="gateway-text" class="gateway-overlay">
+            <h2 class="gateway-title fade-in">THE VOID GATEWAY OPENS</h2>
+            <p class="gateway-desc fade-in delay-1">A passage between universes...</p>
+            <p class="gateway-desc fade-in delay-2">Where all dimensions converge.</p>
+        </div>
+    </div>
+
+    <!-- ===================== STORY SCREENS ===================== -->
+    <div id="story-screen" class="screen">
+        <div class="story-container">
+            <div id="story-text" class="story-text"></div>
+            <button id="story-continue" class="btn-primary btn-small" onclick="window.game.story.nextChapter()">
+                <span>CONTINUE</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== GAME WORLD ===================== -->
+    <div id="game-screen" class="screen">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD -->
+        <div id="hud" class="hud-overlay">
+            <!-- Player Info -->
+            <div id="player-hud" class="hud-panel hud-top-left">
+                <div class="hud-avatar">🤓</div>
+                <div class="hud-stats">
+                    <div class="hud-name" id="hud-player-name">HERO</div>
+                    <div class="hud-level" id="hud-level">LV 1</div>
+                    <div class="bar-container">
+                        <div class="bar hp-bar" id="hud-hp-bar" style="width:100%"></div>
+                        <span class="bar-label">HP</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar power-bar" id="hud-power-bar" style="width:0%"></div>
+                        <span class="bar-label">PWR</span>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar xp-bar" id="hud-xp-bar" style="width:0%"></div>
+                        <span class="bar-label">XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Party Panel -->
+            <div id="party-hud" class="hud-panel hud-top-right">
+                <div class="party-title">PARTY</div>
+                <div id="party-members"></div>
+            </div>
+
+            <!-- Boss HP (hidden by default) -->
+            <div id="boss-hud" class="hud-panel hud-bottom-center hidden">
+                <div class="boss-name" id="boss-name">DARK LORD</div>
+                <div class="bar-container bar-boss">
+                    <div class="bar boss-hp-bar" id="boss-hp-bar" style="width:100%"></div>
+                </div>
+            </div>
+
+            <!-- Controls hint -->
+            <div id="controls-hint" class="hud-panel hud-bottom-left">
+                <span>WASD Move | SPACE Attack | SHIFT Shield | E Power | Q Soul Blast</span>
+            </div>
+
+            <!-- Stage indicator -->
+            <div id="stage-indicator" class="hud-panel hud-top-center">
+                <span id="stage-text">STAGE 1</span>
+            </div>
+
+            <!-- Minimap -->
+            <div id="minimap" class="hud-panel hud-minimap">
+                <canvas id="minimap-canvas" width="150" height="150"></canvas>
+            </div>
+        </div>
+
+        <!-- Damage numbers float here -->
+        <div id="damage-numbers"></div>
+    </div>
+
+    <!-- ===================== VICTORY SCREEN ===================== -->
+    <div id="victory-screen" class="screen">
+        <div class="victory-container">
+            <h1 class="victory-title" id="victory-title">THE END</h1>
+            <div class="victory-message" id="victory-message"></div>
+            <div class="victory-quote">
+                <p>"This is not the end."</p>
+                <p>"This is the beginning of the match."</p>
+                <p class="highlight">"Aim for infinite and never give up."</p>
+            </div>
+            <button class="btn-primary" onclick="window.game.restart()">
+                <span>NEW JOURNEY</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://unpkg.com/three@0.152.0/build/three.min.js"></script>
+
+    <!-- Game Modules -->
+    <script src="js/audio.js"></script>
+    <script src="js/login.js"></script>
+    <script src="js/gateway.js"></script>
+    <script src="js/story.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/creatures.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/party.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
